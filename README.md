@@ -162,7 +162,7 @@ Toda la documentación detallada se encuentra en la carpeta [`/documentacion`](.
 
 ### Requisitos del Sistema
 
-- **PHP 8.3+** recomendado (compatible hasta PHP 8.4)
+- **PHP 8.4 o superior** (probado en 8.4, 8.5 y 8.6)
 - **MySQL 8.0+** o **PostgreSQL 15+**
 - **Node.js 20+** para el frontend
 - **pnpm** como gestor de paquetes JavaScript
