@@ -31,6 +31,8 @@
     });
 
     const { id, label, type, disabled } = toRefs(props);
+    // Id acepta number en las props, pero los atributos HTML son string
+    const idAttr = computed(() => String(id.value));
 
     enum CheckTypes {
         success = 'text-green-600 dark:text-green-400 focus:ring-green-500 dark:focus:ring-green-500',
@@ -51,8 +53,8 @@
 </script>
 <template>
     <div class="flex gap-2">
-        <input :id="id" type="checkbox" class="h-5 w-5" :class="checkType" v-model="estado" :disabled="disabled" />
-        <label class="block text-sm font-medium text-gray-900 dark:text-white" :for="id">
+        <input :id="idAttr" type="checkbox" class="h-5 w-5" :class="checkType" v-model="estado" :disabled="disabled" />
+        <label class="block text-sm font-medium text-gray-900 dark:text-white" :for="idAttr">
             {{ label }}
         </label>
     </div>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import { html } from 'code-tag';
-    import Swal from 'sweetalert2';
-    import { ref, toRefs } from 'vue';
+    import Swal from '@/dashboard/js/comun/swal';
+    import { computed, ref, toRefs } from 'vue';
 
     import dropZone from '@/dashboard/js/components/dropZone.vue';
     import loader from '@/dashboard/js/components/loader.vue';

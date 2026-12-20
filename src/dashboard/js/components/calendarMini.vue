@@ -27,10 +27,11 @@
     }
 
     const props = withDefaults(defineProps<Props>(), {
-        availableDays: [],
-        disabledDates: [],
+        // Arrays/objetos como factory: el default no se comparte entre instancias
+        availableDays: () => [],
+        disabledDates: () => [],
         minDate: '',
-        markedDates: {},
+        markedDates: () => ({}),
     });
 
     const emit = defineEmits<{

@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup vapor lang="ts">
     import { inject, onMounted, reactive, ref } from 'vue';
 
     import modal from '@/dashboard/js/components/modal.vue';

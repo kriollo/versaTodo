@@ -200,7 +200,7 @@ export class SessionManager {
         if (hasActiveSession === true) {
             return true;
         }
-        const tknHash = this.getCookie('tknHash');
+        const tknHash = this.getCookie('tknHash_todo');
         if (tknHash) {
             return true;
         }

@@ -1,4 +1,4 @@
-import Swal from 'sweetalert2';
+import Swal from '@/dashboard/js/comun/swal';
 
 import { $dom } from '@/dashboard/js/composables/dom';
 import {
@@ -84,14 +84,6 @@ export const convertDataTypes = <T = unknown>(data: unknown, conversions: FieldC
     return result as T;
 };
 
-const loadSwallCss = () => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'P@/vendor/sweetalert2/sweetalert2.dark.min.css';
-    document.head.append(link);
-};
-loadSwallCss();
-
 const errorMap = new Map<number, string>([
     // [400, 'El Servidor no pudo procesar la solicitud'],
     // [401, 'No está autorizado para acceder a este recurso'],
@@ -155,7 +147,7 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
     }
 
     // Un caller puede pasar valores que son Ref (inject('csrf_token') es Ref<string> en el provider):
-    // se desenrollan, y un token CSRF que no sea texto nunca pisa el vigente del DOM (viajaba como
+    // Se desenrollan, y un token CSRF que no sea texto nunca pisa el vigente del DOM (viajaba como
     // "[object Object]" y el servidor respondía 403)
     const callerHeaders: Record<string, unknown> = {};
     for (const [clave, valor] of Object.entries(headers ?? {})) {
@@ -171,9 +163,15 @@ export const versaFetch = async (params: VersaParamsFetch): Promise<VersaFetchRe
         }
     }
 
+    // Fetch acepta solo strings como valor de header; finalHeaders mezcla unknown
+    const headersInit: Record<string, string> = {};
+    for (const [clave, valor] of Object.entries(finalHeaders)) {
+        if (valor !== undefined && valor !== null) {headersInit[clave] = String(valor);}
+    }
+
     const init: RequestInit = {
         method,
-        headers: finalHeaders,
+        headers: headersInit,
         credentials,
         body: null,
     };

@@ -1,4 +1,4 @@
-import Swal from 'sweetalert2';
+import Swal from '@/dashboard/js/comun/swal';
 
 import { getPanelUrl, versaFetch } from '@/dashboard/js/functions';
 import type { VersaFetchResponse } from '@/dashboard/types/versaTypes.d';

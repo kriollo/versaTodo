@@ -13,7 +13,7 @@ export default defineConfig({
         },
     },
     server: {
-        proxyUrl: 'http://localhost:8000',
+        proxyUrl: 'http://localhost:8009',
         assetsOmit: true,
         watch: {
             additional: ['./app/templates/**/*.twig', './app/templates/**/*.html'],

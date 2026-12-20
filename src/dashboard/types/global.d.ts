@@ -61,3 +61,8 @@ declare global {
         loadVueModule?: (modulePath: string) => Promise<void>;
     }
 }
+
+// Sin un import/export este archivo es un script y `declare module` reemplaza los tipos de Vue en vez de ampliarlos
+// (https://vuejs.org/guide/typescript/options-api#augmenting-global-properties): el export vacío es necesario.
+// oxlint-disable-next-line typescript/no-useless-empty-export, unicorn/require-module-specifiers
+export {};

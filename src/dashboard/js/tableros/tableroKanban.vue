@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup vapor lang="ts">
     import { computed, onMounted, reactive, ref } from 'vue';
 
     import { showErrorResponse } from '@/dashboard/js/functions';

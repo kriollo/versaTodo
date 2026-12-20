@@ -1,4 +1,4 @@
-import { createApp, h, provide, ref, type Ref } from 'vue';
+import { createApp, h, provide, ref, type Ref, vaporInteropPlugin } from 'vue';
 
 import { getCsrfTokenRef, initCsrfToken } from '@/dashboard/js/composables/csrfStore';
 import { $dom } from '@/dashboard/js/composables/dom';
@@ -100,6 +100,10 @@ const loadModule = async (): Promise<void> => {
                 render: () => h(moduleResponse.default, { key: componentKey.value }),
             });
 
+            // Permite renderizar componentes Vapor (p. ej. tableros) dentro de
+            // Esta app VDOM mientras el resto del panel sigue en VDOM.
+            app.use(vaporInteropPlugin);
+
             // Configuración de la aplicación según el modo de depuración
             if (debug.value) {
                 app.config.warnHandler = function warnHandler(msg, vm, trace): void {
@@ -111,12 +115,11 @@ const loadModule = async (): Promise<void> => {
                     console.error('[Vue]', err);
                     handleHMRError(err instanceof Error ? err.stack || 'Unknown stack' : 'Unknown error', info);
                 };
-                app.config.compilerOptions.comments = true;
-            } else {
-                app.config.compilerOptions.comments = false;
             }
+            // Sin compilerOptions: los templates vienen compilados por
+            // VersaCompiler y el runtime con Vapor es runtime-only (no
+            // Incluye el compilador de templates).
             app.config.performance = true;
-            app.config.compilerOptions.whitespace = 'condense';
 
             // Al montar se vacía el contenedor: el token CSRF que versaFetch lee del DOM tiene que quedar fuera
             if ($csrfToken && $contenedor.contains($csrfToken)) {
