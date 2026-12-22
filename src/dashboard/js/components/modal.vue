@@ -82,9 +82,12 @@
     const resizeStartWidth = ref(0);
     const resizeStartHeight = ref(0);
 
+    // En teléfono el modal ocupa la pantalla: no se arrastra (el toque en la cabecera solo hace scroll)
+    const hojaCompleta = (): boolean => globalThis.matchMedia?.('(max-width: 639px)').matches ?? false;
+
     // Funciones para el drag
     const dragStart = (e: MouseEvent | TouchEvent) => {
-        if (!dragEnabled.value) {
+        if (!dragEnabled.value || hojaCompleta()) {
             return;
         }
 
@@ -341,7 +344,7 @@
     <Transition mode="in-out">
         <div
             v-if="showModal"
-            class="versa-modal flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS pt-16"
+            class="versa-modal flex overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 justify-center items-start w-full md:inset-0 h-full max-h-full drop-shadow-versaWYS sm:pt-16"
             :class="[
                 zIndexClass,
                 {
@@ -355,12 +358,13 @@
             aria-modal="true"
             tabindex="-1"
             @keydown.esc.stop="emit('accion', { accion: 'closeModal' })">
-            <div class="relative p-4 w-full max-h-full my-auto" :class="size" ref="modalContent">
+            <div class="relative sm:p-4 w-full max-h-full sm:my-auto" :class="size" ref="modalContent">
                 <!-- Modal content -->
-                <div class="relative bg-white rounded-lg shadow-sm dark:bg-[#050505]">
+                <div
+                    class="relative flex flex-col min-h-dvh sm:min-h-0 bg-white sm:rounded-lg shadow-sm dark:bg-[#050505]">
                     <!-- Modal header -->
                     <div
-                        class="p-4 md:p-3 border-b rounded-t dark:border-gray-600"
+                        class="sticky top-0 z-10 sm:static p-4 md:p-3 border-b sm:rounded-t bg-white dark:bg-[#050505] dark:border-gray-600"
                         :class="{
                             'cursor-move select-none': drag,
                         }"
@@ -370,13 +374,13 @@
                         <slot name="modalTitle"></slot>
                     </div>
                     <!-- Modal body -->
-                    <div class="p-4 md:p-5 space-y-4">
+                    <div class="flex-1 p-4 md:p-5 space-y-4">
                         <slot name="modalBody"></slot>
                     </div>
                     <!-- Modal footer -->
                     <div
                         v-if="showFooter"
-                        class="flex justify-between gap-2 items-center p-4 md:p-5 border-t border-gray-200 rounded-b dark:border-gray-600">
+                        class="sticky bottom-0 z-10 sm:static flex flex-wrap justify-between gap-2 items-center p-4 md:p-5 border-t border-gray-200 sm:rounded-b bg-white dark:bg-[#050505] dark:border-gray-600">
                         <slot name="modalFooter"></slot>
                     </div>
 
@@ -384,7 +388,7 @@
                     <div
                         v-if="resizable"
                         ref="resizeHandle"
-                        class="absolute bottom-0 right-0 w-5 h-5 cursor-nwse-resize select-none group"
+                        class="hidden sm:block absolute bottom-0 right-0 w-5 h-5 cursor-nwse-resize select-none group"
                         title="Arrastrar para redimensionar">
                         <svg
                             class="w-full h-full text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors"
